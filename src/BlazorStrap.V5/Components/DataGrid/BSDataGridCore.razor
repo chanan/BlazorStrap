@@ -156,6 +156,13 @@
         }
     }
 
+    /// <summary>
+    /// Renders match column using imperative parameter assignment during render tree construction.
+    /// This is intentional — converting to declarative binding would require refactoring the entire
+    /// DataGrid render pipeline. BL0005 warning is informational only.
+    /// TODO: Review BL0005 pattern before next major Blazor release (deadline: 2027-06-21).
+    /// If Blazor changes render tree behavior, this pattern may silently misbehave.
+    /// </summary>
     protected override void RenderRow(RenderTreeBuilder __builder, int rowIndex, TGridItem item)
     {
         var rowClass = "";
