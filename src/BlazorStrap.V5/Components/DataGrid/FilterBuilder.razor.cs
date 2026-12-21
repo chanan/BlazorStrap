@@ -5,9 +5,8 @@ namespace BlazorStrap.V5.Components.DataGrid;
 
 public partial class FilterBuilder<TGridItem> : IDisposable
 {
-    [Parameter] public BSDataGridCore<TGridItem> DataGrid { get; set; }
+    [Parameter] public BSDataGridCore<TGridItem> DataGrid { get; set; } = null!;
     private BSCollapse _ref;
-    private bool _shown;
     protected override void OnInitialized()
     {
         DataGrid.OnColumnFilterClicked += OnColumnFilterClicked;

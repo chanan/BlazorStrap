@@ -15,7 +15,7 @@ namespace BlazorStrap.Tests;
 /// </summary>
 public class BSToggleNestingTests
 {
-    private static IRenderedFragment RenderNavbarDropdown(TestContext ctx) =>
+    private static IRenderedComponent<IComponent> RenderNavbarDropdown(BunitContext ctx) =>
         ctx.Render(builder =>
         {
             builder.OpenComponent<BSNavbar>(0);
@@ -59,7 +59,7 @@ public class BSToggleNestingTests
     [Fact]
     public void NavbarDropdownTogglerIsMarkedAsADropdownNotACollapse()
     {
-        using var ctx = new TestContext();
+        using var ctx = new BunitContext();
         ctx.JSInterop.Mode = JSRuntimeMode.Loose;
         ctx.Services.AddBlazorStrap();
 
@@ -71,7 +71,7 @@ public class BSToggleNestingTests
     [Fact]
     public void NavbarDropdownTogglerTargetsTheDropdownMenu()
     {
-        using var ctx = new TestContext();
+        using var ctx = new BunitContext();
         ctx.JSInterop.Mode = JSRuntimeMode.Loose;
         ctx.Services.AddBlazorStrap();
 

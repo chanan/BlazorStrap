@@ -23,8 +23,8 @@ public class BSInputRadioTestsV4
         var expected = "hello world";
         var expected2 = "hello space";
         var value = "";
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputRadio<string>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputRadio<string>>(parameters => 
             parameters.Add(p => p.Value, value)
                       .Add(p => p.CheckedValue, "hello world")
                       .Add(p => p.ValueChanged, e =>
@@ -34,7 +34,7 @@ public class BSInputRadioTestsV4
             );
         cut.Find("input").Click();
         Assert.Equal(expected, value);
-        var cut2 = ctx.RenderComponent<BSInputRadio<string>>(parameters => 
+        var cut2 = ctx.Render<BSInputRadio<string>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.CheckedValue, "hello space")
                 .Add(p => p.ValueChanged, e =>

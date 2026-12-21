@@ -70,32 +70,31 @@ namespace BlazorStrap.Extensions.FluentValidation
             _editContext.OnValidationRequested += OnValidationRequested;
         }
 
-        private void OnFieldChanged(object sender, FieldChangedEventArgs e)
+        private async void OnFieldChanged(object sender, FieldChangedEventArgs e)
         {
             if (ValidateAll)
             {
-                ValidateModel(_editContext, _messages);
+                await ValidateModelAsync(_editContext, _messages);
             }
             else
             {
-                ValidateModelField(_editContext, _messages, e);
+                await ValidateModelFieldAsync(_editContext, _messages, e);
             }
         }
 
-        private void OnValidationRequested(object sender, ValidationRequestedEventArgs e)
+        private async void OnValidationRequested(object sender, ValidationRequestedEventArgs e)
         {
-            ValidateModel(_editContext, _messages);
+            await ValidateModelAsync(_editContext, _messages);
         }
 
-        private void ValidateModel(EditContext editContext, ValidationMessageStore messages)
+        private async System.Threading.Tasks.Task ValidateModelAsync(EditContext editContext, ValidationMessageStore messages)
         {
             _ruleSets = RuleSets.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
-#if NET5_0_OR_GREATER
-            var validationResult =
-                _validator.Validate(ValidationContext<object>.CreateWithOptions(editContext.Model,
-                    options => options.IncludeRuleSets(_ruleSets)));
-#else
+#if NETSTANDARD2_0
             var validationResult = _validator.Validate(editContext.Model);
+#else
+            var context = ValidationContext<object>.CreateWithOptions(editContext.Model, options => options.IncludeRuleSets(_ruleSets));
+            var validationResult = await _validator.ValidateAsync(context);
 #endif
             messages.Clear();
             foreach (var error in validationResult.Errors)
@@ -104,20 +103,17 @@ namespace BlazorStrap.Extensions.FluentValidation
                 messages.Add(fieldIdentifier, error.ErrorMessage);
             }
             editContext.NotifyValidationStateChanged();
-
         }
 
-        private void ValidateModelField(EditContext editContext, ValidationMessageStore messages,
+        private async System.Threading.Tasks.Task ValidateModelFieldAsync(EditContext editContext, ValidationMessageStore messages,
             FieldChangedEventArgs fieldChangedEventArgs)
         {
             _ruleSets = RuleSets.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            var type = editContext.Model.GetType();
-#if NET5_0_OR_GREATER
-            var validationResult =
-                _validator.Validate(ValidationContext<object>.CreateWithOptions(editContext.Model,
-                    options => options.IncludeRuleSets(_ruleSets)));
-#else
+#if NETSTANDARD2_0
             var validationResult = _validator.Validate(editContext.Model);
+#else
+            var context = ValidationContext<object>.CreateWithOptions(editContext.Model, options => options.IncludeRuleSets(_ruleSets));
+            var validationResult = await _validator.ValidateAsync(context);
 #endif
             messages.Clear(fieldChangedEventArgs.FieldIdentifier);
             foreach (var error in validationResult.Errors.Where(w => ToFieldIdentifier(editContext, w.PropertyName).Equals(fieldChangedEventArgs.FieldIdentifier)))
@@ -125,7 +121,6 @@ namespace BlazorStrap.Extensions.FluentValidation
                 messages.Add(fieldChangedEventArgs.FieldIdentifier, error.ErrorMessage);
             }
             editContext.NotifyValidationStateChanged();
-
         }
 
         private static FieldIdentifier ToFieldIdentifier(EditContext editContext, string propertyPath)

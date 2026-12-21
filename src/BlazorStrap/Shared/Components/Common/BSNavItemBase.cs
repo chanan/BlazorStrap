@@ -83,6 +83,7 @@ namespace BlazorStrap.Shared.Components.Common
         [CascadingParameter] public BSNavBase? Parent { get; set; }
         private bool _canHandleActive;
         private bool _isActiveInitialValueSet;
+        private bool _isSubscribedToParent;
         protected override void OnInitialized()
         {
             if (IsActive is null)
@@ -126,8 +127,15 @@ namespace BlazorStrap.Shared.Components.Common
                 if (IsActive == true)
                     Parent.SetFirstChild(this, true);
             }
-            Parent.ChildHandlerString += Parent_ChildHandlerString;
-            Parent.ChildHandler += Parent_ChildHandler;
+
+            // Subscribe to parent handlers only once (guard against duplicate subscriptions)
+            if (!_isSubscribedToParent)
+            {
+                Parent.ChildHandlerString += Parent_ChildHandlerString;
+                Parent.ChildHandler += Parent_ChildHandler;
+                _isSubscribedToParent = true;
+            }
+
             _isActiveInitialValueSet = true;
         }
 

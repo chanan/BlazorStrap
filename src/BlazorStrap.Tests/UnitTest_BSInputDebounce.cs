@@ -10,8 +10,8 @@ public class BSInputDebounceTests
 {
     private const int Interval = 50;
 
-    private static IRenderedComponent<BSInput<string>> Render(TestContext ctx, System.Action<string> changed) =>
-        ctx.RenderComponent<BSInput<string>>(parameters => parameters
+    private static IRenderedComponent<BSInput<string>> Render(BunitContext ctx, System.Action<string> changed) =>
+        ctx.Render<BSInput<string>>(parameters => parameters
             .Add(p => p.Value, "")
             .Add(p => p.UpdateOnInput, true)
             .Add(p => p.DebounceInterval, Interval)
@@ -21,7 +21,7 @@ public class BSInputDebounceTests
     public async Task UpdateOnInput_applies_the_value_after_the_interval()
     {
         var value = "";
-        using var ctx = new TestContext();
+        using var ctx = new BunitContext();
         var cut = Render(ctx, e => value = e);
 
         cut.Find("input").Input("hello");
@@ -37,7 +37,7 @@ public class BSInputDebounceTests
         // Typing then pressing Enter: onchange carries the final value and the form clears the model on submit.
         // The debounced oninput update must not arrive afterwards and put the old text back.
         var value = "";
-        using var ctx = new TestContext();
+        using var ctx = new BunitContext();
         var cut = Render(ctx, e => value = e);
 
         cut.Find("input").Input("hel");
@@ -54,7 +54,7 @@ public class BSInputDebounceTests
     {
         var first = "";
         var second = "";
-        using var ctx = new TestContext();
+        using var ctx = new BunitContext();
         var a = Render(ctx, e => first = e);
         var b = Render(ctx, e => second = e);
 

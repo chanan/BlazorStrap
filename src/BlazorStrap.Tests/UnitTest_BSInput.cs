@@ -23,8 +23,8 @@ public class BSInputTests
     {
         var expected = "hello world";
         var value = "";
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<string>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<string>>(parameters => 
             parameters.Add(p => p.Value, value)
                       .Add(p => p.ValueChanged, e =>
                       {
@@ -41,8 +41,8 @@ public class BSInputTests
     {
         var expected = 100;
         var value = 0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<int>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<int>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
@@ -57,8 +57,8 @@ public class BSInputTests
     {
         var expected = 100;
         int? value = 0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<int?>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<int?>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
@@ -73,8 +73,8 @@ public class BSInputTests
     {
         int? expected = null;
         int? value = 0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<int?>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<int?>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
@@ -89,8 +89,8 @@ public class BSInputTests
     {
         var expected = 9223372036854775807;
         long value = 0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<long>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<long>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
@@ -106,8 +106,8 @@ public class BSInputTests
     {
         var expected = "2000-10-20";
         DateTimeOffset value = new DateTimeOffset();
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<DateTimeOffset>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<DateTimeOffset>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
@@ -123,8 +123,8 @@ public class BSInputTests
     {
         decimal expected = 999.99m;
         decimal value = 0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<decimal>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<decimal>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
@@ -140,8 +140,8 @@ public class BSInputTests
     {
         var expected = 999.99;
         double value = 0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<double>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<double>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
@@ -157,8 +157,8 @@ public class BSInputTests
     {
         float expected = 999.99f;
         float value = 0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<float>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<float>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
@@ -174,8 +174,8 @@ public class BSInputTests
     {
         var expected = "2000-10-20T12:30:00";
         DateTime? value = null;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<DateTime?>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<DateTime?>>(parameters => 
             parameters.Add(p => p.Value, value)
                       .Add(p => p.ValueChanged, e =>
                       {
@@ -190,8 +190,8 @@ public class BSInputTests
     {
         var expected = "2000-10-12";
         DateOnly? value = null;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<DateOnly?>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<DateOnly?>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
@@ -206,8 +206,8 @@ public class BSInputTests
     {
         var expected = "12:30";
         TimeOnly? value = null;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInput<TimeOnly?>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInput<TimeOnly?>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.ValueChanged, e =>
                 {
