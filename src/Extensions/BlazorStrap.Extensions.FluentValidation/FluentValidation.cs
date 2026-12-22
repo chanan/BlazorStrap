@@ -20,7 +20,7 @@ namespace BlazorStrap.Extensions.FluentValidation
     public class FluentValidatorInjectable<TValidator> : BaseFluentValidator
         where TValidator : IValidator
     {
-        [Inject] private IServiceProvider _services { get; set; }
+        [Inject] private IServiceProvider _services { get; set; } = null!;
 
         [Parameter] public object? Context { get; set; }
 
@@ -34,12 +34,13 @@ namespace BlazorStrap.Extensions.FluentValidation
 
     public class FluentValidatorInjected : BaseFluentValidator
     {
-        [Inject] private IServiceProvider _services { get; set; }
+        [Inject] private IServiceProvider _services { get; set; } = null!;
 
         protected override IValidator CreateValidator()
         {
-            var type = typeof(IValidator<>).MakeGenericType(_editContext.Model.GetType());
-            return _services.GetRequiredService(type) as IValidator;
+            var model = _editContext?.Model ?? throw new InvalidOperationException("EditContext not available");
+            var type = typeof(IValidator<>).MakeGenericType(model.GetType());
+            return _services.GetRequiredService(type) as IValidator ?? throw new InvalidOperationException($"No IValidator<{model.GetType().Name}> registered");
         }
     }
 
@@ -47,16 +48,20 @@ namespace BlazorStrap.Extensions.FluentValidation
     {
         private readonly static char[] _separators = new[] { '.', '[' };
         [Parameter] public string RuleSets { get; set; } = "*";
-        private string[] _ruleSets;
+        private string[] _ruleSets = Array.Empty<string>();
         [Parameter] public bool ValidateAll { get; set; }
 
-        [CascadingParameter] protected EditContext _editContext { get; set; }
+        [CascadingParameter] protected EditContext? _editContext { get; set; }
+#pragma warning disable CS8618 // Non-nullable field assigned in OnInitialized before first use
         protected IValidator _validator;
         protected ValidationMessageStore _messages;
+#pragma warning restore CS8618
         protected abstract IValidator CreateValidator();
 
         protected override void OnInitialized()
         {
+            if (_editContext == null) return; // CascadingParameter not provided
+
             _validator = CreateValidator();
             _messages = new ValidationMessageStore(_editContext);
 
@@ -70,32 +75,30 @@ namespace BlazorStrap.Extensions.FluentValidation
             _editContext.OnValidationRequested += OnValidationRequested;
         }
 
-        private async void OnFieldChanged(object sender, FieldChangedEventArgs e)
+        private void OnFieldChanged(object? sender, FieldChangedEventArgs e)
         {
+            if (_editContext == null || _messages == null) return;
             if (ValidateAll)
             {
-                await ValidateModelAsync(_editContext, _messages);
+                ValidateModel(_editContext, _messages);
             }
             else
             {
-                await ValidateModelFieldAsync(_editContext, _messages, e);
+                ValidateModelField(_editContext, _messages, e);
             }
         }
 
-        private async void OnValidationRequested(object sender, ValidationRequestedEventArgs e)
+        private void OnValidationRequested(object? sender, ValidationRequestedEventArgs e)
         {
-            await ValidateModelAsync(_editContext, _messages);
+            if (_editContext == null || _messages == null) return;
+            ValidateModel(_editContext, _messages);
         }
 
-        private async System.Threading.Tasks.Task ValidateModelAsync(EditContext editContext, ValidationMessageStore messages)
+        private void ValidateModel(EditContext editContext, ValidationMessageStore messages)
         {
             _ruleSets = RuleSets.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
-#if NETSTANDARD2_0
-            var validationResult = _validator.Validate(editContext.Model);
-#else
             var context = ValidationContext<object>.CreateWithOptions(editContext.Model, options => options.IncludeRuleSets(_ruleSets));
-            var validationResult = await _validator.ValidateAsync(context);
-#endif
+            var validationResult = _validator.Validate(context);
             messages.Clear();
             foreach (var error in validationResult.Errors)
             {
@@ -105,16 +108,12 @@ namespace BlazorStrap.Extensions.FluentValidation
             editContext.NotifyValidationStateChanged();
         }
 
-        private async System.Threading.Tasks.Task ValidateModelFieldAsync(EditContext editContext, ValidationMessageStore messages,
+        private void ValidateModelField(EditContext editContext, ValidationMessageStore messages,
             FieldChangedEventArgs fieldChangedEventArgs)
         {
             _ruleSets = RuleSets.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
-#if NETSTANDARD2_0
-            var validationResult = _validator.Validate(editContext.Model);
-#else
             var context = ValidationContext<object>.CreateWithOptions(editContext.Model, options => options.IncludeRuleSets(_ruleSets));
-            var validationResult = await _validator.ValidateAsync(context);
-#endif
+            var validationResult = _validator.Validate(context);
             messages.Clear(fieldChangedEventArgs.FieldIdentifier);
             foreach (var error in validationResult.Errors.Where(w => ToFieldIdentifier(editContext, w.PropertyName).Equals(fieldChangedEventArgs.FieldIdentifier)))
             {
@@ -143,13 +142,13 @@ namespace BlazorStrap.Extensions.FluentValidation
                 var nextToken = propertyPath.Substring(0, nextTokenEnd);
                 propertyPath = propertyPath.Substring(nextTokenEnd + 1);
 
-                object newObj;
+                object? newObj;
                 if (nextToken.EndsWith("]"))
                 {
                     // It's an indexer
                     // This code assumes C# conventions (one indexer named Item with one param)
                     nextToken = nextToken.Substring(0, nextToken.Length - 1);
-                    var prop = obj.GetType().GetProperty("Item");
+                    var prop = obj.GetType().GetProperty("Item") ?? throw new InvalidOperationException($"No 'Item' property on {obj.GetType().FullName}");
                     var indexerType = prop.GetIndexParameters()[0].ParameterType;
                     var indexerValue = Convert.ChangeType(nextToken, indexerType);
                     newObj = prop.GetValue(obj, new object[] { indexerValue });

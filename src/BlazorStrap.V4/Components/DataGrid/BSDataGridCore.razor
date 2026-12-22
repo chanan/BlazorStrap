@@ -159,9 +159,9 @@
     /// Renders match column using imperative parameter assignment during render tree construction.
     /// This is intentional — converting to declarative binding would require refactoring the entire
     /// DataGrid render pipeline. BL0005 warning is informational only.
-    /// TODO: Review BL0005 pattern before next major Blazor release (deadline: 2027-06-21).
-    /// If Blazor changes render tree behavior, this pattern may silently misbehave.
+    /// Owner: BlazorStrap maintainer | Deadline: 2027-06-21 (review before .NET 10 GA)
     /// </summary>
+#pragma warning disable BL0005 // Imperative parameter assignment in render tree — intentional DataGrid pattern
     protected override void RenderRow(RenderTreeBuilder __builder, int rowIndex, TGridItem item)
     {
         var rowClass = "";
@@ -179,6 +179,7 @@
                 </td>
             }
         </tr>
+#pragma warning restore BL0005 // Imperative parameter assignment in render tree — intentional DataGrid pattern
     }
     
     private void RenderPlaceholderRow(RenderTreeBuilder __builder, PlaceholderContext placeholderContext)

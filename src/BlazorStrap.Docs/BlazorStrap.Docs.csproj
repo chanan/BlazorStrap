@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
     <PropertyGroup>
         <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
-        <WarningLevel>0</WarningLevel>
     </PropertyGroup>
 
     <PropertyGroup>

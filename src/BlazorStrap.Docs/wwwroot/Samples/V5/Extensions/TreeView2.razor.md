@@ -1,4 +1,4 @@
-﻿<BSTree IsExpanded="true" ActiveItemAdded="ActiveItemAdded" ActiveItemRemoved="ActiveItemRemoved" IsMultiSelect="true" IsDoubleClickToOpen="true">
+﻿<BSTree IsExpanded="true" OnSelect="ActiveItemAdded" OnUnselect="ActiveItemRemoved" IsMultiSelect="true" IsDoubleClickToOpen="true">
     <BSTreeNode>
         @foreach (var item in Data)
         {
@@ -74,8 +74,8 @@
 
     public class TreeContentExample
     {
-        public string id { get; set; }
-        public string Label { get; set; }
+        public string? id { get; set; }
+        public string? Label { get; set; }
         public string? ActionLinks { get; set; }
         public bool IsAlwaysActive {get; set; }
         public bool IsDefaultActive { get; set; }

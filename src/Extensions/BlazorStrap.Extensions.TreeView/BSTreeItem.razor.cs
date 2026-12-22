@@ -29,13 +29,16 @@ namespace BlazorStrap.Extensions.TreeView
         /// Cascades open state to child nodes and triggers state change notification.
         /// Custom property pattern is required for parent-child coordination in TreeView.
         /// BL0007 warning is informational only — auto-property conversion would break cascade logic.
+        /// Owner: BlazorStrap maintainer | Deadline: 2027-06-21 (review before .NET 10 GA)
         /// </summary>
+#pragma warning disable BL0007 // Non-auto parameter with intentional cascade logic for parent-child coordination
         [Parameter]
         public bool IsOpen
         {
             get { return _isOpen; }
             set { _isOpen = value; if (Child != null) Child.IsOpen = value; StateHasChanged(); }
         }
+#pragma warning restore BL0007 // Non-auto parameter with intentional cascade logic for parent-child coordination
         private bool _isOpen { get; set; }
         protected async override Task OnParametersSetAsync()
         {

@@ -4,9 +4,9 @@
     <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
     <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
     <IsPackable>true</IsPackable>
-    <LangVersion>8.0</LangVersion>
-    <RazorLangVersion>3.0</RazorLangVersion>
-    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <Nullable>enable</Nullable>
+    <LangVersion Condition="'$(TargetFramework)' == 'net10.0'">preview</LangVersion>
+    <LangVersion Condition="'$(TargetFramework)' != 'net10.0'">12.0</LangVersion>
     <PackageId>BlazorStrap.Extensions.FluentValidation</PackageId>
     <Version>2.0.2-RC1</Version>
     <Authors>Chanan Braunstein; John Bomhold</Authors>
@@ -20,17 +20,17 @@
     <AssemblyName>BlazorStrap.Extensions.FluentValidation</AssemblyName>
   </PropertyGroup>
   
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+  </ItemGroup>
   <ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.*" />
-    <PackageReference Include="FluentValidation" Version="12.*" />
   </ItemGroup>
   <ItemGroup Condition=" '$(TargetFramework)' == 'net9.0' ">
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="9.*" />
-    <PackageReference Include="FluentValidation" Version="12.*" />
   </ItemGroup>
-<ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.*" />
-    <PackageReference Include="FluentValidation" Version="12.*" />
   </ItemGroup>
 
 </Project>
