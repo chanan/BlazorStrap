@@ -14,10 +14,7 @@ namespace BlazorStrap.Extensions.TreeView
         [Parameter] public bool IsDoubleClickToOpen { get; set; }
         [Parameter] public EventCallback<BSTreeItem> OnSelect { get; set; }
         [Parameter] public EventCallback<BSTreeItem> OnUnselect { get; set; }
-        [Obsolete("Use OnSelect")]
-        [Parameter] public EventCallback<BSTreeItem> ActiveItemAdded { get; set; }
-        [Obsolete("Use OnUnselect")]
-        [Parameter] public EventCallback<BSTreeItem> ActiveItemRemoved { get; set; }
+
         public ConcurrentDictionary<string, BSTreeItem> ActiveTreeItem { get; set; } = new();
         public Func<string,string, Task>? OnRequest { get; set; }
 
@@ -37,10 +34,6 @@ namespace BlazorStrap.Extensions.TreeView
             if (ActiveTreeItem.Values.Contains(child)) return;
             if (ActiveTreeItem.TryAdd(child.Id, child))
             {
-                if (ActiveItemAdded.HasDelegate)
-                {
-                    await ActiveItemAdded.InvokeAsync(child);
-                }
                 if (OnSelect.HasDelegate)
                 {
                     await OnSelect.InvokeAsync(child);
@@ -61,10 +54,6 @@ namespace BlazorStrap.Extensions.TreeView
             {
                 if(ActiveTreeItem.TryRemove(item.Id, out _))
                 {
-                    if (ActiveItemRemoved.HasDelegate)
-                    {
-                        await ActiveItemRemoved.InvokeAsync(item);
-                    }
                     if (OnUnselect.HasDelegate)
                     {
                         await OnUnselect.InvokeAsync(item);
@@ -82,10 +71,6 @@ namespace BlazorStrap.Extensions.TreeView
             {
                 if (ActiveTreeItem.TryRemove(child.Id, out _))
                 {
-                    if (ActiveItemRemoved.HasDelegate)
-                    {
-                        await ActiveItemRemoved.InvokeAsync(child);
-                    }
                     if (OnUnselect.HasDelegate)
                     {
                         await OnUnselect.InvokeAsync(child);

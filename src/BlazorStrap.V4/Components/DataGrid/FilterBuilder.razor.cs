@@ -6,9 +6,8 @@ namespace BlazorStrap.V4.Components.DataGrid;
 
 public partial class FilterBuilder<TGridItem> : ComponentBase, IDisposable
 {
-    [Parameter] public BSDataGridCore<TGridItem> DataGrid { get; set; }
-    private BSCollapse _ref;
-    private bool _shown;
+    [Parameter] public BSDataGridCore<TGridItem> DataGrid { get; set; } = null!;
+    private BSCollapse? _ref;
     protected override void OnInitialized()
     {
         DataGrid.OnColumnFilterClicked += OnColumnFilterClicked;
@@ -16,7 +15,7 @@ public partial class FilterBuilder<TGridItem> : ComponentBase, IDisposable
 
     private Task OnColumnFilterClicked()
     {
-        return _ref.ShowAsync();
+        return _ref?.ShowAsync() ?? Task.CompletedTask;
     }
 
 
@@ -33,7 +32,7 @@ public partial class FilterBuilder<TGridItem> : ComponentBase, IDisposable
     }
     public void Dispose()
     {
-        DataGrid.OnColumnFilterClicked -= OnColumnFilterClicked;
+        if (DataGrid != null) DataGrid.OnColumnFilterClicked -= OnColumnFilterClicked;
     }
 
     private Task AddFilter()
@@ -48,7 +47,7 @@ public partial class FilterBuilder<TGridItem> : ComponentBase, IDisposable
     private async Task ClearFilters()
     {
         DataGrid.ColumnFilters.Clear();
-        await _ref.HideAsync();
+        if (_ref != null) await _ref.HideAsync();
         await  DataGrid.RefreshDataAsync();
     }
     

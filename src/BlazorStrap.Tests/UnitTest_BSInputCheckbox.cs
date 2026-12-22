@@ -22,8 +22,8 @@ public class BSInputCheckboxTests
     {
         var expected = true;
         var value = false;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<bool>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<bool>>(parameters => 
             parameters.Add(p => p.Value, value)
                       .Add(p => p.CheckedValue, true)
                       .Add(p => p.UnCheckedValue, false)
@@ -42,8 +42,8 @@ public class BSInputCheckboxTests
     {
         var expected = "hello world";
         var value = "";
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<string>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<string>>(parameters => 
             parameters.Add(p => p.Value, value)
                       .Add(p => p.CheckedValue, "hello world")
                       .Add(p => p.UnCheckedValue, "")
@@ -62,8 +62,8 @@ public class BSInputCheckboxTests
     {
         var expected = 100;
         var value = 0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<int>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<int>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.CheckedValue, 100)
                 .Add(p => p.UnCheckedValue, 0)
@@ -82,8 +82,8 @@ public class BSInputCheckboxTests
     {
         var expected = 9223372036854775807;
         long value = 0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<long>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<long>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.CheckedValue, 9223372036854775807)
                 .Add(p => p.UnCheckedValue, 0)
@@ -102,8 +102,8 @@ public class BSInputCheckboxTests
     {
         var expected = 555.555f;
         var value = 0f;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<float>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<float>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.CheckedValue, 555.555f)
                 .Add(p => p.UnCheckedValue, 0f)
@@ -122,8 +122,8 @@ public class BSInputCheckboxTests
     {
         var expected = 555.555;
         var value = 0.0;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<double>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<double>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.CheckedValue, 555.555)
                 .Add(p => p.UnCheckedValue, 0.0)
@@ -142,8 +142,8 @@ public class BSInputCheckboxTests
     {
         var expected = 555.555m;
         var value = 0.0m;
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<decimal>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<decimal>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.CheckedValue, 555.555m)
                 .Add(p => p.UnCheckedValue, 0.0m)
@@ -162,8 +162,8 @@ public class BSInputCheckboxTests
     {
         var expected = DateTime.Parse("2000-10-20T12:30:00");
         var value = DateTime.Parse("2020-10-20T12:30:00");
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<DateTime>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<DateTime>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.CheckedValue, DateTime.Parse("2000-10-20T12:30:00"))
                 .Add(p => p.UnCheckedValue, DateTime.Parse("2020-10-20T12:30:00"))
@@ -182,8 +182,8 @@ public class BSInputCheckboxTests
     {
         var expected = DateOnly.Parse("2000-10-20");
         var value = DateOnly.Parse("2020-10-20");
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<DateOnly>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<DateOnly>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.CheckedValue, DateOnly.Parse("2000-10-20"))
                 .Add(p => p.UnCheckedValue, DateOnly.Parse("2020-10-20"))
@@ -202,8 +202,8 @@ public class BSInputCheckboxTests
     {
         var expected = TimeOnly.Parse("12:30:00");
         var value = TimeOnly.Parse("12:30:00");
-        using var ctx = new TestContext();
-        var cut = ctx.RenderComponent<BSInputCheckbox<TimeOnly>>(parameters => 
+        using var ctx = new BunitContext();
+        var cut = ctx.Render<BSInputCheckbox<TimeOnly>>(parameters => 
             parameters.Add(p => p.Value, value)
                 .Add(p => p.CheckedValue, TimeOnly.Parse("12:30:00"))
                 .Add(p => p.UnCheckedValue, TimeOnly.Parse("12:30:00"))

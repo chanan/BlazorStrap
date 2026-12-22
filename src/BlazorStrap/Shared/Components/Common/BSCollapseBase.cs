@@ -34,6 +34,8 @@ namespace BlazorStrap.Shared.Components.Common
         /// <summary>
         /// Collapse content is shown by default.
         /// </summary>
+        /// Owner: BlazorStrap maintainer | Deadline: 2027-06-21 (review before .NET 10 GA)
+#pragma warning disable BL0007 // Non-auto parameter with intentional setter logic for initial render state
         [Parameter]
         public bool DefaultShown
         {
@@ -48,6 +50,7 @@ namespace BlazorStrap.Shared.Components.Common
                 }
             }
         }
+#pragma warning restore BL0007 // Non-auto parameter with intentional setter logic for initial render state
 
         /// <summary>
         /// Adds the navbar-collapse class to the item.

@@ -1,11 +1,12 @@
 ﻿@inherits BlazorStrap.Shared.Components.Common.BSAccordionItemBase
 @namespace BlazorStrap.V5
+@using BlazorStrap.Shared.InternalComponents
 
 @if (Header == null || Content == null)
 {
-    <BlazorStrap.InternalComponents.Error Name="BSAccordionItem">
+    <Error Name="BSAccordionItem">
         Both <strong>Header</strong> and <strong>Content</strong> RenderFragment are required.
-    </BlazorStrap.InternalComponents.Error>
+    </Error>
 
     return;
 }

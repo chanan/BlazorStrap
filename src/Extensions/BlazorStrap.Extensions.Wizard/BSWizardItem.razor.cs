@@ -94,7 +94,6 @@ public partial class BSWizardItem : ComponentBase, IDisposable
     [Parameter] public bool HasError { get; set; }
     [Parameter] public bool IsDone { get; set; }
     [CascadingParameter] public BSWizard? Parent { get; set; }
-    private bool _canHandleActive;
 
     protected override void OnInitialized()
     {
@@ -102,7 +101,6 @@ public partial class BSWizardItem : ComponentBase, IDisposable
             Parent.AddChild(this);
         if (IsActive == null)
         {
-            _canHandleActive = true;
             if (NavigationManager.Uri == NavigationManager.BaseUri + Url?.TrimStart('/'))
                 IsActive = true;
             if (NavigationManager.Uri.Contains(NavigationManager.BaseUri + Url?.TrimStart('/')) && ActiveOnChildRoutes)

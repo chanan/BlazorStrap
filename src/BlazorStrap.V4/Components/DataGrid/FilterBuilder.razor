@@ -32,7 +32,7 @@
         <div class="d-flex mt-1">
             <BSButton IsLink="true" OnClick="AddFilter">Add Filter</BSButton>
             <BSButton IsLink="true" OnClick="ClearFilters" Class="me-auto">Clear</BSButton>
-            <BSButton Size="Size.Small" OnClick="() => _ref.HideAsync()" Color="BSColor.Info">Hide</BSButton>
+            <BSButton Size="Size.Small" OnClick="() => _ref?.HideAsync() ?? Task.CompletedTask" Color="BSColor.Info">Hide</BSButton>
         </div>
     </div>
 </BSCollapse>

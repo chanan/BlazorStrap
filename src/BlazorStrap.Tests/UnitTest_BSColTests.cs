@@ -18,9 +18,9 @@ public class BSColTests
     [Fact]
     public async Task RenderCol12Test()
     {
-        using var ctx = new TestContext();
+        using var ctx = new BunitContext();
         ctx.Services.AddBlazorStrap();
-        var cut = ctx.RenderComponent<BSCol>(parameters => parameters
+        var cut = ctx.Render<BSCol>(parameters => parameters
                 .Add(p => p.Column, "12")            
             );
 
@@ -31,9 +31,9 @@ public class BSColTests
     [Fact]
     public async Task RenderColAutoTest()
     {
-        using var ctx = new TestContext();
+        using var ctx = new BunitContext();
         ctx.Services.AddBlazorStrap();
-        var cut = ctx.RenderComponent<BSCol>(parameters => parameters
+        var cut = ctx.Render<BSCol>(parameters => parameters
                 .Add(p => p.Auto, true)            
             );
         
